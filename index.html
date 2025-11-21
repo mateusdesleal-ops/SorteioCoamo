@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Sorteio #SomosCoamo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      color: #12331b;
+      display: flex;
+      justify-content: center;
+      padding: 24px;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* CARROSSEL USANDO AS IMAGENS ANEXADAS */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      z-index: -1;
+      animation: bgSlide 45s infinite linear;
+      filter: brightness(0.45);
+    }
+
+    @keyframes bgSlide {
+      0%   { background-image: url("/mnt/data/Agro 2.jpg"); }
+      10%  { background-image: url("/mnt/data/Agro 4.jpg"); }
+      20%  { background-image: url("/mnt/data/_66C0529.JPG"); }
+      30%  { background-image: url("/mnt/data/_66C4244.JPG"); }
+      40%  { background-image: url("/mnt/data/_MG_9777.JPG"); }
+      50%  { background-image: url("/mnt/data/190220 COAMO 163.jpg"); }
+      60%  { background-image: url("/mnt/data/190220 COAMO 235.jpg"); }
+      70%  { background-image: url("/mnt/data/190220 COAMO 271.jpg"); }
+      80%  { background-image: url("/mnt/data/190220 COAMO 411 - industria - oculos.jpg"); }
+      90%  { background-image: url("/mnt/data/Agro 2.jpg"); }
+      100% { background-image: url("/mnt/data/Agro 4.jpg"); }
+    }
+
+    .container {
+      max-width: 720px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.94);
+      padding: 24px 20px 28px;
+      border-radius: 18px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(5px);
+    }
+
+    .logo-area {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .logo-area img {
+      max-width: 220px;
+      height: auto;
+      margin-bottom: 10px;
+    }
+
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 18px 0 24px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    form { display: flex; flex-direction: column; gap: 14px; }
+
+    button {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 999px;
+      border: none;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      background: linear-gradient(135deg, #1b5e20, #66bb6a);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(27, 94, 32, 0.5);
+    }
+
+    .msg-sucesso {
+      display: none;
+      margin-top: 12px;
+      padding: 10px;
+      border-radius: 8px;
+      background: #e8f5e9;
+      border: 1px solid #a5d6a7;
+      color: #1b5e20;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <div class="logo-area">
+      <img src="/mnt/data/LOGOTIPO_COAMO_RGB.png" alt="Logo Coamo">
+      <h1>Formulário de participação<br> sorteio #SomosCoamo</h1>
+      <p>Realize seu cadastro para concorrer a brindes da Coamo Agroindustrial Cooperativa.</p>
+    </div>
+
+    <div class="video-wrapper">
+      <iframe
+        src="https://www.youtube.com/embed/FpTDQahbx8c?si=w_3pPIoe53uMVcAf"
+        allowfullscreen>
+      </iframe>
+    </div>
+
+    <form id="form-sorteio">
+      <div>
+        <label>Nome completo *</label>
+        <input type="text" id="nome" required>
+      </div>
+
+      <div>
+        <label>Telefone *</label>
+        <input type="text" id="telefone" required placeholder="(DDD) 99999-9999">
+      </div>
+
+      <button type="submit">Quero participar do sorteio</button>
+
+      <div id="msg-sucesso" class="msg-sucesso">
+        Cadastro enviado com sucesso! Boa sorte no sorteio #SomosCoamo. 🌟
+      </div>
+    </form>
+
+  </div>
+
+  <script>
+    document.getElementById("form-sorteio").addEventListener("submit", function(e){
+      e.preventDefault();
+      document.getElementById("msg-sucesso").style.display = "block";
+      e.target.reset();
+    });
+  </script>
+
+</body>
+</html>
